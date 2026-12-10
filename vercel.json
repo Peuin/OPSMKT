@@ -1,7 +1,7 @@
 {
-  "installCommand": "cd app 2>/dev/null || cd FE/app; npm ci",
-  "buildCommand": "cd app 2>/dev/null || cd FE/app; npm run build",
-  "outputDirectory": "FE/app/dist",
+  "installCommand": "cd app 2>/dev/null || cd FE/app 2>/dev/null; npm ci",
+  "buildCommand": "cd app 2>/dev/null || cd FE/app 2>/dev/null; npm run build",
+  "outputDirectory": "dist",
   "rewrites": [
     {
       "source": "/api/:path*",
