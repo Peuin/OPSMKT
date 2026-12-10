@@ -1,0 +1,11 @@
+﻿submission_id,broker_id,account_claim,platform,metric,post_type_claim,company_post_id,submitted_url,image_file,submitted_at
+MG001-20261210-01,MG001,@mg001.head,Facebook,LIKE,,CP101,https://example.invalid/company/CP101,,2026-12-10T08:12:00+07:00
+MG001-20261210-02,MG001,@mg001.head,Facebook,LIKE,,CP201,https://example.invalid/company/CP201,,2026-12-10T08:20:00+07:00
+MG001-20261210-03,MG001,@mg001.head,Facebook,SHARE,,CP101,https://facebook.com/mg001.head/posts/share-cp101,share-cp101.jpg,2026-12-10T08:45:00+07:00
+MG001-20261210-04,MG001,@mg001.head,Facebook,COMMENT,,CP301,https://example.invalid/company/CP301,,2026-12-10T09:10:00+07:00
+MG001-20261210-05,MG001,@mg001.head,Facebook,POST,REMIX,CP101,https://facebook.com/mg001.head/posts/remix-cp101,remix-cp101.jpg,2026-12-10T09:30:00+07:00
+MG001-20261210-06,MG001,@mg001.head,Facebook,POST,ORIGINAL,,https://facebook.com/mg001.head/posts/tu-phat-trien-01,own-01.jpg,2026-12-10T19:40:00+07:00
+MG001-20261211-01,MG001,@mg001.head,Facebook,LIKE,,CP301,https://example.invalid/company/CP301,,2026-12-11T08:05:00+07:00
+MG001-20261211-02,MG001,@mg001.head,Zalo,SHARE,,CP104,https://example.invalid/company/CP104,zalo-share-cp104.jpg,2026-12-11T08:30:00+07:00
+MG001-20261211-03,MG001,@mg001.head,Facebook,COMMENT,,CP201,,comment-cp201.jpg,2026-12-11T09:00:00+07:00
+MG001-20261211-04,MG001,@mg001.head,Facebook,POST,REMIX,,https://facebook.com/mg001.head/posts/remix-thieu-ma,,2026-12-11T09:20:00+07:00

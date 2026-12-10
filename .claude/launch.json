@@ -1,0 +1,17 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "kansas-monitor",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["--prefix", "FE/monitor", "run", "dev"],
+      "port": 4173
+    },
+    {
+      "name": "opsmkt-fe",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["--prefix", "FE/app", "run", "dev", "--", "--port", "4174"],
+      "port": 4174
+    }
+  ]
+}

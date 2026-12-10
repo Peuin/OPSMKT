@@ -1,0 +1,66 @@
+/* Design tokens — Peuin. Brand tomato #FF4A1F (logo) + neutral kiểu Apple (TASK-021). */
+:root {
+  /* Brand */
+  --brand: #ff4a1f;               /* tomato của logo — chấm nhấn, viền, illustration */
+  --primary: #c6361b;             /* tomato đậm cùng sắc độ — nút chính, link, mục đang chọn. ~5.3:1 trên trắng, ~4.6:1 trên --primary-soft */
+  --primary-dark: #a32d16;        /* hover/active — ~7.1:1 trên trắng */
+  --primary-soft: #fcebe4;        /* nền chọn/nhấn tomato rất nhạt */
+  --primary-soft-strong: #f6d5c8;
+  --primary-ring: #c6361b33;
+  --action: #1d1d1f;              /* nút hành động (button.primary, CTA, gửi) — đen/trắng */
+  --action-hover: #000;
+
+  /* Semantic — xanh lá chỉ cho trạng thái thành công */
+  --success: #059669;
+  --success-soft: #ecfdf5;
+  --warning: #f59e0b;
+  --warning-text: #b45309;
+  --warning-soft: #fffbeb;
+  --danger: #dc2626;
+  --danger-soft: #fef2f2;
+  --info: #2563eb;
+  --info-soft: #eff6ff;
+  --ai: #7c3aed;
+
+  /* Surfaces — phân lớp bằng nền: trang #f5f5f7, thẻ #fff */
+  --surface: #fff;
+  --surface-2: #f5f5f7;
+  --surface-3: #e8e8ed;
+
+  /* Text — tông Apple (#1d1d1f / #6e6e73 / #86868b); --text-subtle chỉ dùng cho icon/placeholder */
+  --text-strong: #1d1d1f;
+  --text: #333336;
+  --text-secondary: #6e6e73;
+  --text-muted: #86868b;
+  --text-subtle: #aeaeb2;
+  --muted: var(--text-muted);
+
+  /* Borders — chỉ còn cho input, divider, phần tử trong thẻ */
+  --border: #e3e3e8;
+  --border-strong: #d2d2d7;
+
+  /* Radius — thẻ lớn 28px, thẻ nhỏ 20px, phần tử trong thẻ 12–14px, nút pill 980px */
+  --radius-sm: 12px;
+  --radius-md: 14px;
+  --radius: 20px;
+  --radius-xl: 28px;
+  --radius-pill: 980px;
+
+  /* Shadow — chỉ cho lớp nổi (modal, dropdown, toast, fab) */
+  --shadow-card: 0 1px 3px #00000012, 0 1px 2px #0000000a;
+  --shadow-pop: 0 20px 25px -5px #0000001f, 0 8px 10px -6px #00000014;
+
+  /* Layout */
+  --sidebar: 248px;
+  --topbar: 56px;
+}
+
+/* Trắng đen cho mọi trang trừ trang chủ: nền nhấn cam nhạt → xám trung tính.
+   Trang chủ (/app) giữ màu thương hiệu; màu trạng thái (success/danger/warning) không đổi. */
+main.is-mono {
+  --primary-soft: #f2f2f4;
+  --primary-soft-strong: #e3e3e8;
+  --primary-ring: #1d1d1f22;
+  --primary: #1d1d1f;
+  --primary-dark: #000;
+}

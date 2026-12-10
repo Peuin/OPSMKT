@@ -1,0 +1,22 @@
+{
+  "installCommand": "cd app 2>/dev/null || cd FE/app; npm ci",
+  "buildCommand": "cd app 2>/dev/null || cd FE/app; npm run build",
+  "outputDirectory": "app/dist",
+  "rewrites": [
+    {
+      "source": "/api/:path*",
+      "destination": "https://api.peuinjournal.com/api/:path*"
+    },
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/downloads/peuin-extension.zip",
+      "destination": "https://chromewebstore.google.com/detail/peuin-product/kpaacaaohlabnijlchkphkhnbkemkklh",
+      "statusCode": 307
+    }
+  ]
+}
