@@ -3,7 +3,7 @@ dist/
 .env
 .env.*
 !.env.example
-data/
+/data/
 *.local
 .DS_Store
 
