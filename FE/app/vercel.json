@@ -1,0 +1,23 @@
+{
+  "framework": "vite",
+  "installCommand": "npm ci",
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "rewrites": [
+    {
+      "source": "/api/:path*",
+      "destination": "https://api.peuinjournal.com/api/:path*"
+    },
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/downloads/peuin-extension.zip",
+      "destination": "https://chromewebstore.google.com/detail/peuin-product/kpaacaaohlabnijlchkphkhnbkemkklh",
+      "statusCode": 307
+    }
+  ]
+}
