@@ -150,7 +150,7 @@ export function NewCampaignPage() {
   // Tạo thiết kế: modal prompt-engineering buộc đủ trường → lưu brief + version → sang màn Thiết kế.
   function openDesign() {
     const firstLine = brief.split('\n').map((l) => l.replace(/^#+\s*/, '').trim()).find(Boolean) ?? '';
-    setDesign({ message: firstLine || title.trim(), schedule: '', location: '', cta: '', ad_image_count: 2, video: false, video_seconds: 18 });
+    setDesign({ message: firstLine || title.trim(), schedule: '', location: '', cta: '', ad_image_count: 2, video: false, video_seconds: 20 });
   }
 
   async function submitDesign() {
