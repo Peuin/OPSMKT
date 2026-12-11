@@ -111,9 +111,11 @@ function UserMenu() {
   );
 }
 
-// Chuyển đổi giao diện trong menu tài khoản.
+// Chuyển đổi giao diện trong menu tài khoản. Môi giới (employee) bị khoá view — không hiện switcher.
 function ViewSwitcher() {
+  const { me } = useOrgMe();
   const [view, setView] = useViewMode();
+  if (me?.role === 'employee') return <div className="small muted" style={{ padding: '4px 6px' }}>Chế độ Môi giới</div>;
   return (
     <Seg value={view} onChange={setView} options={[
       { id: 'admin', label: <span className="row nowrap" style={{ gap: 4 }}><Building2 size={13} />Quản trị</span> },
@@ -136,7 +138,7 @@ export function AppShell() {
   const { me } = useOrgMe();
   const nav = useNavigate();
   const [view] = useViewMode();
-  const brokerMode = view === 'broker' && hasSupabase;
+  const brokerMode = hasSupabase && (me?.role === 'employee' ? true : view === 'broker'); // employee: luôn chế độ môi giới
   const navGroups = brokerMode ? BROKER_NAV : NAV;
   useEffect(() => { void syncDbProjects(); }, []);
   useEffect(() => { if (brokerMode) nav('/app/broker'); }, [brokerMode]); // eslint-disable-line react-hooks/exhaustive-deps
