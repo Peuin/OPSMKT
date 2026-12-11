@@ -35,7 +35,8 @@ export function CloudVideosPage({ projectId }: { projectId: string }) {
       setLoading(true);
       setError('');
       try {
-        const folders = canBrowseRoot ? [projectId, ''] : [projectId];
+        const folders = [projectId, `${projectId}/thiet-ke`];
+        if (canBrowseRoot) folders.push('');
         const rows = (await Promise.all(folders.map(listFolder))).flat();
         if (active) setVideos(rows);
       } catch (error) {

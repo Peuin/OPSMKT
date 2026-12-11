@@ -460,7 +460,7 @@ const REVIEW_ORDER: ReviewStatus[] = ['PENDING', 'VERIFIED', 'UNAVAILABLE', 'REJ
 
 function ReviewPanel({ projectId, projectName, myEmployeeId }: { projectId: string; projectName: string; myEmployeeId: string }) {
   const [items, setItems] = useState<ReviewItem[] | null>(null);
-  const [status, setStatus] = useState<ReviewStatus | ''>('PENDING');
+  const [status, setStatus] = useState<ReviewStatus | ''>('');
   const [who, setWho] = useState('');
   const [days, setDays] = useState(7);
   const [page, setPage] = useState(0);

@@ -4,6 +4,8 @@ import { Badge, Card, Empty, Field, Input, PageHeader, Select, SwitchRow, Tabs, 
 import { mutate, now, uid, useDB, useProject } from '../../lib/store';
 import { hasSupabase } from '../../services/supabase';
 import { BriefStudio } from './BriefStudio';
+import { VideoStudio } from './VideoStudio';
+import { useSearchParams } from 'react-router-dom';
 
 const SIZES: Record<string, [number, number]> = { 'OG card 1200×630': [1200, 630], 'Square 1080×1080': [1080, 1080], 'Story 1080×1920': [1080, 1920], 'Banner 1500×500': [1500, 500], 'Feature 1600×900': [1600, 900] };
 const TEMPLATES = ['Launch', 'Feature highlight', 'Quote', 'Changelog', 'Stat'];
@@ -19,7 +21,9 @@ class ErrorBoundary extends Component<{ children: ReactNode }, { err: string }> 
 }
 
 export function DesignStudioPage() {
-  const [tab, setTab] = useState<'image' | 'video'>('image');
+  const [params, setParams] = useSearchParams();
+  const tab: 'image' | 'video' = params.get('tab') === 'video' ? 'video' : 'image';
+  const setTab = (t: 'image' | 'video') => setParams((p) => { const n = new URLSearchParams(p); if (t === 'video') n.set('tab', 'video'); else n.delete('tab'); return n; }, { replace: true });
   const project = useProject();
   const dbIds = useDB((d) => d.dbProjectIds);
   const isDb = hasSupabase && (dbIds ?? []).includes(project.id);
@@ -27,7 +31,7 @@ export function DesignStudioPage() {
     <div className="page">
       <PageHeader crumb="Sản xuất nội dung" title="Thiết kế" />
       <Tabs value={tab} onChange={setTab} tabs={[{ id: 'image', label: 'Tạo ảnh' }, { id: 'video', label: 'Tạo video' }]} />
-      {isDb ? <ErrorBoundary key={project.id}><BriefStudio projectId={project.id} tab={tab} /></ErrorBoundary>
+      {isDb ? <ErrorBoundary key={`${project.id}-${tab}`}>{tab === 'video' ? <VideoStudio projectId={project.id} /> : <BriefStudio projectId={project.id} />}</ErrorBoundary>
         : <Card><Empty>Dự án này chưa đồng bộ Supabase — chọn một dự án trên DB để tạo nội dung thật.</Empty></Card>}
     </div>
   );
